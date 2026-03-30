@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♟️ CHESS MASTER - Play Chess Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♟️ Chess Project ♟️</h1>
+            <p class="subtitle">∆𝚢𝚞𝚜𝚑 𝚙∆𝚗𝚍𝚎𝚢</p>
+        </header>
+
+        <!-- Mode Selection Screen -->
+        <div id="mode-selection" class="screen active">
+            <h2>Select Game Mode</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="showDifficultySelector()">
+                    <span class="icon">🎮</span>
+                    <span class="mode-title">Player vs Computer</span>
+                    <span class="mode-desc">Play against AI</span>
+                </button>
+                <button class="mode-btn" onclick="startGamePvP()">
+                    <span class="icon">👥</span>
+                    <span class="mode-title">Player vs Player</span>
+                    <span class="mode-desc">Play with a friend</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection Screen -->
+        <div id="difficulty-selection" class="screen">
+            <h2>Select Difficulty Level</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn difficulty-btn" onclick="showTimerSelection('easy')">
+                    <span class="icon">😊</span>
+                    <span class="mode-title">Easy</span>
+                    <span class="mode-desc">For beginners</span>
+                </button>
+                <button class="mode-btn difficulty-btn" onclick="showTimerSelection('medium')">
+                    <span class="icon">🤔</span>
+                    <span class="mode-title">Medium</span>
+                    <span class="mode-desc">Balanced challenge</span>
+                </button>
+                <button class="mode-btn difficulty-btn" onclick="showTimerSelection('hard')">
+                    <span class="icon">🤝</span>
+                    <span class="mode-title">Training Partner</span>
+                    <span class="mode-desc">Practice with AI</span>
+                </button>
+            </div>
+            <button class="control-btn" onclick="backToModeSelection()" style="margin-top: 20px;">⬅️ Back</button>
+        </div>
+
+        <!-- Timer Selection Screen -->
+        <div id="timer-selection" class="screen">
+            <h2>Select Timer Setting</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="showCustomTimer()">
+                    <span class="icon">⏱️</span>
+                    <span class="mode-title">With Timer</span>
+                    <span class="mode-desc">Set custom time</span>
+                </button>
+                <button class="mode-btn" onclick="startGameWithTimer(false, 0)">
+                    <span class="icon">♾️</span>
+                    <span class="mode-title">No Timer</span>
+                    <span class="mode-desc">Unlimited time</span>
+                </button>
+            </div>
+            <button class="control-btn" onclick="backToDifficultySelection()" style="margin-top: 20px;">⬅️ Back</button>
+        </div>
+
+        <!-- Color Selection Screen -->
+        <div id="color-selection" class="screen">
+            <h2>🎨 Choose Your Color</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="selectColor('white')">
+                    <span class="icon">⚪</span>
+                    <span class="mode-title">White</span>
+                    <span class="mode-desc">Pehle aap chalenge</span>
+                </button>
+                <button class="mode-btn" onclick="selectColor('black')">
+                    <span class="icon">⚫</span>
+                    <span class="mode-title">Black</span>
+                    <span class="mode-desc">Computer pehle chalega</span>
+                </button>
+                <button class="mode-btn" onclick="selectColor('random')">
+                    <span class="icon">🎲</span>
+                    <span class="mode-title">Random</span>
+                    <span class="mode-desc">Luck pe chhod do!</span>
+                </button>
+            </div>
+            <button class="control-btn" onclick="backToDifficultyFromColor()" style="margin-top: 20px;">⬅️ Back</button>
+        </div>
+
+        <!-- Custom Timer Screen -->
+        <div id="custom-timer-selection" class="screen">
+            <h2>⏱️ How Much Time?</h2>
+            <div class="timer-options">
+                <div class="timer-preset-buttons">
+                    <button class="preset-btn" onclick="startGameWithTimer(true, 180)">
+                        <span class="time-value">3 min</span>
+                        <span class="time-desc">Blitz</span>
+                    </button>
+                    <button class="preset-btn" onclick="startGameWithTimer(true, 300)">
+                        <span class="time-value">5 min</span>
+                        <span class="time-desc">Rapid</span>
+                    </button>
+                    <button class="preset-btn" onclick="startGameWithTimer(true, 600)">
+                        <span class="time-value">10 min</span>
+                        <span class="time-desc">Standard</span>
+                    </button>
+                    <button class="preset-btn" onclick="startGameWithTimer(true, 900)">
+                        <span class="time-value">15 min</span>
+                        <span class="time-desc">Long</span>
+                    </button>
+                    <button class="preset-btn" onclick="startGameWithTimer(true, 1800)">
+                        <span class="time-value">30 min</span>
+                        <span class="time-desc">Classical</span>
+                    </button>
+                </div>
+                
+                <div class="custom-timer-input">
+                    <h3>Or set your own time:</h3>
+                    <div class="time-input-group">
+                        <input type="number" id="custom-minutes" min="1" max="120" value="10" placeholder="Minutes">
+                        <label>minutes</label>
+                    </div>
+                    <button class="control-btn" onclick="startGameWithCustomTime()">✅ Start Game</button>
+                </div>
+            </div>
+            <button class="control-btn" onclick="backToTimerSelection()" style="margin-top: 20px;">⬅️ Back</button>
+        </div>
+
+        <!-- Player Names Screen -->
+        <div id="player-names-screen" class="screen">
+            <h2>👥 Player Names</h2>
+            <p class="subtitle" style="margin-bottom: 30px;">Enter your names (optional)</p>
+            
+            <div class="player-name-form">
+                <div class="name-input-group">
+                    <label for="setup-white-name">⚪ White Player:</label>
+                    <input type="text" id="setup-white-name" class="name-setup-input" placeholder="Enter name (optional)" maxlength="15">
+                </div>
+                
+                <div class="name-input-group">
+                    <label for="setup-black-name">⚫ Black Player:</label>
+                    <input type="text" id="setup-black-name" class="name-setup-input" placeholder="Enter name (optional)" maxlength="15">
+                </div>
+                
+                <div class="name-buttons">
+                    <button class="control-btn" onclick="startGameWithNames()">✅ Start Game</button>
+                    <button class="control-btn" onclick="skipNames()">⏭️ Skip</button>
+                </div>
+            </div>
+            
+            <button class="control-btn" onclick="backToCustomTimer()" style="margin-top: 20px;">⬅️ Back</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-info">
+                <div class="turn-indicator" id="turn-indicator">
+                    🎯 White ki baari
+                </div>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="getHint()">💡 Hint</button>
+                    <button class="control-btn" onclick="undoMove()">↩️ Undo</button>
+                    <button class="control-btn" onclick="showScore()">📊 Score</button>
+                    <button class="control-btn" onclick="togglePause()" id="pause-toggle">⏸️ Pause</button>
+                    <button class="control-btn" onclick="toggleSound()" id="sound-toggle">🔊 Sound</button>
+                    <button class="control-btn" onclick="resign()">🏳️ Resign</button>
+                    <button class="control-btn" onclick="newGame()">🔄 New Game</button>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <div class="side-panel">
+                    <div class="timer-section">
+                        <h3>⏱️ Time</h3>
+                        <div class="player-info">
+                            <input type="text" class="player-name-input" id="black-player-name" placeholder="Black Player" maxlength="15">
+                            <div class="timer" id="black-timer">10:00</div>
+                        </div>
+                        <div class="player-info">
+                            <input type="text" class="player-name-input" id="white-player-name" placeholder="White Player" maxlength="15">
+                            <div class="timer" id="white-timer">10:00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="captured-pieces" id="captured-black">
+                        <h3>Black Captured:</h3>
+                        <div id="black-captured-list"></div>
+                    </div>
+                </div>
+
+                <div class="chess-board-container">
+                    <div class="chess-board" id="chess-board">
+                        <!-- Board will be generated by JavaScript -->
+                    </div>
+                    <div class="coordinates">
+                        <div class="coord-row">
+                            <span>a</span><span>b</span><span>c</span><span>d</span>
+                            <span>e</span><span>f</span><span>g</span><span>h</span>
+                        </div>
+                    </div>
+                    <!-- Pause Overlay -->
+                    <div class="pause-overlay" id="pause-overlay">
+                        <div class="pause-message">
+                            <h2>⏸️</h2>
+                            <p>Game Paused</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-panel">
+                    <div class="move-history">
+                        <h3>📜 Move History</h3>
+                        <div id="move-history-list"></div>
+                    </div>
+                    
+                    <div class="captured-pieces" id="captured-white">
+                        <h3>White Captured:</h3>
+                        <div id="white-captured-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-box" id="message-box"></div>
+        </div>
+
+        <!-- Promotion Modal -->
+        <div id="promotion-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Pawn Promotion!</h2>
+                <p>Kisme promote karna hai?</p>
+                <div class="promotion-choices">
+                    <button class="promotion-btn" onclick="selectPromotion('queen')">
+                        <span class="piece-large" id="promo-queen">♕</span>
+                        <span>Queen</span>
+                    </button>
+                    <button class="promotion-btn" onclick="selectPromotion('rook')">
+                        <span class="piece-large" id="promo-rook">♖</span>
+                        <span>Rook</span>
+                    </button>
+                    <button class="promotion-btn" onclick="selectPromotion('bishop')">
+                        <span class="piece-large" id="promo-bishop">♗</span>
+                        <span>Bishop</span>
+                    </button>
+                    <button class="promotion-btn" onclick="selectPromotion('knight')">
+                        <span class="piece-large" id="promo-knight">♘</span>
+                        <span>Knight</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Modal -->
+        <div id="score-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeScoreModal()">&times;</span>
+                <h2>📊 Current Score</h2>
+                <div id="score-content"></div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameover-modal" class="modal">
+            <div class="modal-content">
+                <h2 id="gameover-title">🎉 Game Over!</h2>
+                <p id="gameover-message"></p>
+                <button class="control-btn" onclick="newGame()">🔄 New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chess-engine.js"></script>
+    <script src="game.js"></script>
+    <script>
+        // Helper functions for mode selection
+        let selectedDifficulty = 'medium';
+        let selectedMode = 1;
+        let selectedColor = 'white';
+        
+        function showDifficultySelector() {
+            document.getElementById('mode-selection').classList.remove('active');
+            document.getElementById('difficulty-selection').classList.add('active');
+        }
+        
+        function showTimerSelection(difficulty) {
+            selectedDifficulty = difficulty;
+            selectedMode = 1;
+            document.getElementById('difficulty-selection').classList.remove('active');
+            document.getElementById('color-selection').classList.add('active');
+        }
+        
+        function selectColor(color) {
+            if (color === 'random') {
+                selectedColor = Math.random() > 0.5 ? 'white' : 'black';
+            } else {
+                selectedColor = color;
+            }
+            document.getElementById('color-selection').classList.remove('active');
+            document.getElementById('timer-selection').classList.add('active');
+        }
+        
+        function backToDifficultyFromColor() {
+            document.getElementById('color-selection').classList.remove('active');
+            document.getElementById('difficulty-selection').classList.add('active');
+        }
+        
+        function showCustomTimer() {
+            document.getElementById('timer-selection').classList.remove('active');
+            document.getElementById('custom-timer-selection').classList.add('active');
+        }
+        
+        let pendingGameSettings = null;
+        
+        function startGameWithTimer(useTimer, timeInSeconds) {
+            // Save settings and show player names screen
+            pendingGameSettings = {
+                mode: selectedMode,
+                difficulty: selectedDifficulty,
+                useTimer: useTimer,
+                timeInSeconds: timeInSeconds,
+                color: selectedColor
+            };
+            
+            document.getElementById('timer-selection').classList.remove('active');
+            document.getElementById('custom-timer-selection').classList.remove('active');
+            document.getElementById('player-names-screen').classList.add('active');
+        }
+        
+        function startGameWithCustomTime() {
+            const minutes = parseInt(document.getElementById('custom-minutes').value) || 10;
+            const timeInSeconds = minutes * 60;
+            startGameWithTimer(true, timeInSeconds);
+        }
+        
+        function startGameWithNames() {
+            const whiteName = document.getElementById('setup-white-name').value.trim();
+            const blackName = document.getElementById('setup-black-name').value.trim();
+            
+            if (whiteName) whitePlayerName = whiteName;
+            if (blackName) blackPlayerName = blackName;
+            
+            document.getElementById('player-names-screen').classList.remove('active');
+            startGame(
+                pendingGameSettings.mode,
+                pendingGameSettings.difficulty,
+                pendingGameSettings.useTimer,
+                pendingGameSettings.timeInSeconds,
+                pendingGameSettings.color
+            );
+        }
+        
+        function skipNames() {
+            whitePlayerName = '';
+            blackPlayerName = '';
+            document.getElementById('player-names-screen').classList.remove('active');
+            startGame(
+                pendingGameSettings.mode,
+                pendingGameSettings.difficulty,
+                pendingGameSettings.useTimer,
+                pendingGameSettings.timeInSeconds,
+                pendingGameSettings.color
+            );
+        }
+        
+        function backToCustomTimer() {
+            document.getElementById('player-names-screen').classList.remove('active');
+            document.getElementById('custom-timer-selection').classList.add('active');
+        }
+        
+        function backToModeSelection() {
+            document.getElementById('difficulty-selection').classList.remove('active');
+            document.getElementById('timer-selection').classList.remove('active');
+            document.getElementById('mode-selection').classList.add('active');
+        }
+        
+        function backToTimerSelection() {
+            document.getElementById('custom-timer-selection').classList.remove('active');
+            document.getElementById('timer-selection').classList.add('active');
+        }
+        
+        function backToDifficultySelection() {
+            document.getElementById('timer-selection').classList.remove('active');
+            document.getElementById('custom-timer-selection').classList.remove('active');
+            document.getElementById('difficulty-selection').classList.add('active');
+        }
+        
+        // Override startGame for Player vs Player to also ask for timer
+        const originalStartGame = startGame;
+        window.startGamePvP = function() {
+            selectedMode = 2;
+            selectedDifficulty = null;
+            document.getElementById('mode-selection').classList.remove('active');
+            document.getElementById('timer-selection').classList.add('active');
+        };
+    </script>
+</body>
+</html>
